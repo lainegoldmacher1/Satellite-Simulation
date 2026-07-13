@@ -51,7 +51,7 @@ At `1x`, the satellite advances at that real mean-motion pace. Higher pace butto
 
 The visual projection is intentionally lightweight: it is a stylized 2D canvas orbit view, not a high-fidelity orbital propagator. It uses altitude, inclination, right ascension, and mean anomaly to create a readable orbital census rather than a mission-planning tool.
 
-## How It Was Vibecoded
+## Vibecoded with Codex
 
 This was built through an iterative "vibecode" process with Codex:
 
