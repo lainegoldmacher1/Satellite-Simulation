@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Orbital Census Simulator</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="stage" aria-label="Satellite orbit simulation">
+        <canvas id="space" aria-label="Animated Earth orbit map"></canvas>
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">live orbital sketch</p>
+            <h1>Orbital Census Simulator</h1>
+          </div>
+          <div class="status" id="status">warming up</div>
+        </div>
+        <div class="readout">
+          <div>
+            <span id="visibleCount">0</span>
+            <label>tracked objects</label>
+          </div>
+          <div>
+            <span id="leoCount">0</span>
+            <label>LEO</label>
+          </div>
+          <div>
+            <span id="meoCount">0</span>
+            <label>MEO</label>
+          </div>
+          <div>
+            <span id="geoCount">0</span>
+            <label>GEO+</label>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Simulation controls">
+        <div class="section">
+          <h2>View</h2>
+          <div class="segmented" role="group" aria-label="Orbit filter">
+            <button class="active" data-filter="all">All</button>
+            <button data-filter="leo">LEO</button>
+            <button data-filter="meo">MEO</button>
+            <button data-filter="geo">GEO+</button>
+          </div>
+          <div class="field">
+            <label for="zoom">Zoom</label>
+            <input id="zoom" type="range" min="80" max="140" value="116">
+            <output id="zoomLabel">116%</output>
+          </div>
+          <div class="field">
+            <label for="density">Visual density</label>
+            <input id="density" type="range" min="15" max="100" value="42">
+            <output id="densityLabel">42%</output>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Scenario</h2>
+          <label class="switch">
+            <input id="dataCenters" type="checkbox">
+            <span></span>
+            Add proposed SpaceX data centers
+          </label>
+          <div class="metric">
+            <span id="scenarioLabel">1,000,000</span>
+            <label>planned orbital data-center satellites</label>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Motion</h2>
+          <div class="pace-control" role="group" aria-label="Orbit pace">
+            <button data-pace="1">1x</button>
+            <button class="active" data-pace="10">10x</button>
+            <button data-pace="50">50x</button>
+            <button data-pace="100">100x</button>
+            <button data-pace="500">500x</button>
+          </div>
+          <p class="hint">At 1x, each satellite advances at its CelesTrak mean-motion rate in real time.</p>
+          <label class="switch">
+            <input id="trails" type="checkbox" checked>
+            <span></span>
+            Motion trails
+          </label>
+        </div>
+
+        <div class="section legend">
+          <h2>Classes</h2>
+          <p><i class="dot leo"></i> Low Earth orbit: fast swarms, stations, imaging, Starlink-like shells.</p>
+          <p><i class="dot meo"></i> Medium Earth orbit: navigation constellations.</p>
+          <p><i class="dot geo"></i> Geosynchronous and higher: weather, broadcast, deep-space support.</p>
+          <p><i class="dot dc"></i> Proposed orbital data centers: speculative overlay, added to counts only when the scenario toggle is on.</p>
+        </div>
+
+        <div class="section note">
+          <h2>Data Notes</h2>
+          <p>The app requests CelesTrak active GP data in JSON/OMM form. CelesTrak documents GP group queries and JSON output; it also asks clients not to poll more often than the two-hour update cadence.</p>
+          <p>The SpaceX data-center toggle is intentionally labeled as proposed/speculative. Public reporting has described Musk and SpaceX planning up to 1,000,000 orbital data-center satellites.</p>
+          <p class="sources">
+            Sources:
+            <a href="https://celestrak.org/NORAD/documentation/gp-data-formats.php">CelesTrak GP formats</a>,
+            <a href="https://celestrak.org/NORAD/elements/">CelesTrak current data</a>,
+            <a href="https://apnews.com/article/92bc8ad95593bf3b5b801ddf36427194">AP on Musk's data-center plan</a>,
+            <a href="https://arxiv.org/abs/2604.27197">orbital data-center feasibility</a>.
+          </p>
+        </div>
+      </aside>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "scripts": {
+    "build": "mkdir -p dist && cp -R outputs/satellite-sim/. dist/"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
